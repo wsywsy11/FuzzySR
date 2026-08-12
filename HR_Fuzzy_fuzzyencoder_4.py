@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 import os
-from FuzzyLayer_Attention_tt import FuzzyLayer_OR
+from FuzzyLayer_Attention import FuzzyLayer_OR
 import time
 from ptflops import get_model_complexity_info
 
