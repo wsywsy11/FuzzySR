@@ -143,12 +143,12 @@ for epoch_idx in range(1, n_epochs + 1):
 
         jcam_loss = loss_jcam(y_out, y_batch)
         #print("Shape of y_batch:", y_out.shape)
-        training_loss_seg = loss_seg(y_out, y_batch, y_batch)*0.9 + jcam_loss*0.1
+        training_loss_seg = loss_seg(y_out, y_batch, y_batch)*0.5 + jcam_loss*0.5
      
         
         training_loss_r_ = loss_r(pred_hr, hr_img_batch)
         att_loss_r = att_loss(pred_hr, hr_img_batch, attention_map)
-        training_loss_r = att_loss_r*0.001 + training_loss_r_*100 #################
+        training_loss_r = att_loss_r*0.1 + training_loss_r_ #################
         
         ##########training_loss_r = loss_r(pred_hr, hr_img_batch) ################
         
@@ -207,7 +207,7 @@ for epoch_idx in range(1, n_epochs + 1):
         val_dice = dice(pred,y_batch)
         
         sr_loss = loss_r(pred_hr, hr_img_batch)
-        val_loss = loss_seg(pred, y_batch,y_batch)*0.9 + sr_loss*100 + att_loss(pred_hr, hr_img_batch, attention_map)*0.001 + loss_jcam(pred, y_batch)*0.1
+        val_loss = loss_seg(pred, y_batch,y_batch)*0.5 + sr_loss*10 + att_loss(pred_hr, hr_img_batch, attention_map)*0.01 + loss_jcam(pred, y_batch)*0.5
         
         
         ###val_loss = loss_seg(pred, y_batch) + loss_r(pred_hr, hr_img_batch)
