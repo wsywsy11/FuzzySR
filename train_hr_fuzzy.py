@@ -207,7 +207,7 @@ for epoch_idx in range(1, n_epochs + 1):
         val_dice = dice(pred,y_batch)
         
         sr_loss = loss_r(pred_hr, hr_img_batch)
-        val_loss = loss_seg(pred, y_batch,y_batch)*0.5 + sr_loss*10 + att_loss(pred_hr, hr_img_batch, attention_map)*0.01 + loss_jcam(pred, y_batch)*0.5
+        val_loss = loss_seg(pred, y_batch,y_batch)*0.5 + sr_loss + att_loss(pred_hr, hr_img_batch, attention_map)*0.1 + loss_jcam(pred, y_batch)*0.5
         
         
         ###val_loss = loss_seg(pred, y_batch) + loss_r(pred_hr, hr_img_batch)
