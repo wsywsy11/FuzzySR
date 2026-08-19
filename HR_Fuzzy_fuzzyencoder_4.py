@@ -230,7 +230,7 @@ class Fuzzy_3DUNet(nn.Module):
         e6_0, e6_1 = self.ec6(e5_1)
         #att5, fusion5 = self.att5(e6_1,e5_1) #att4/ec_6
         #e7_0, e7_1 = self.ec7(e6_1)
-        e8_0, e8_1 = self.ec8(e7_1)
+        e8_0, e8_1 = self.ec8(e6_1)
         ###att5, fusion5 = self.att5(e8_1,e5_1)
         e9_0, e9_1 = self.ec9(e8_1)
   
